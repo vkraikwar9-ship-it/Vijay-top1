@@ -1,0 +1,83 @@
+{
+  "site": "Vijay top1",
+  "apps": [
+    {
+      "id": "quickshare-pro",
+      "name": "QuickShare Pro",
+      "cat": "Tools",
+      "version": "2.4",
+      "sizeMB": 18.4,
+      "baseDownloads": 1420,
+      "rating": "4.8",
+      "color": "#00e5a0",
+      "initials": "QS",
+      "desc": "High-speed local Wi-Fi file sharing without internet or ads.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "focusflow-notes",
+      "name": "FocusFlow Notes",
+      "cat": "Productivity",
+      "version": "1.9",
+      "sizeMB": 12.1,
+      "baseDownloads": 980,
+      "rating": "4.7",
+      "color": "#ffb84d",
+      "initials": "FF",
+      "desc": "Minimalist checklist and daily note organizer with dark mode.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "cinecut-studio",
+      "name": "CineCut Studio",
+      "cat": "Media",
+      "version": "3.1",
+      "sizeMB": 44.6,
+      "baseDownloads": 2310,
+      "rating": "4.6",
+      "color": "#6ee7b7",
+      "initials": "CC",
+      "desc": "Lightweight video trimmer, compressor, and audio extractor.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "pocketvault",
+      "name": "PocketVault",
+      "cat": "Security",
+      "version": "2.0",
+      "sizeMB": 9.2,
+      "baseDownloads": 1150,
+      "rating": "4.9",
+      "color": "#34d399",
+      "initials": "PV",
+      "desc": "Offline encrypted vault for personal notes and backup codes.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "beatloop-audio",
+      "name": "BeatLoop Audio",
+      "cat": "Media",
+      "version": "1.5",
+      "sizeMB": 22.8,
+      "baseDownloads": 870,
+      "rating": "4.5",
+      "color": "#facc15",
+      "initials": "BL",
+      "desc": "Clean offline music player with equalizer and sleep timer.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "scanlens-ocr",
+      "name": "ScanLens OCR",
+      "cat": "Tools",
+      "version": "2.2",
+      "sizeMB": 16.5,
+      "baseDownloads": 1640,
+      "rating": "4.7",
+      "color": "#38bdf8",
+      "initials": "SL",
+      "desc": "Fast document scanner with instant text extraction to PDF.",
+      "downloadUrl": ""
+    }
+  ]
+}

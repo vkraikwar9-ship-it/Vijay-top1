@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay top1 — Next-Gen App Hub</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-hover: #1a2029;
+      --border: #252c38;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0, 229, 160, 0.14);
+      --amber: #ffb84d;
+      --cyan: #38bdf8;
+      --text: #f3f5f8;
+      --muted: #8b95a5;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 160, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 184, 77, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #00a878);
+      color: #06140f;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(0, 229, 160, 0.10);
+      border: 1px solid rgba(0, 229, 160, 0.30);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #131b21, #101419);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 540px; }
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      min-width: 148px;
+      background: rgba(11, 13, 16, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .stat-box .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .stat-box .value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-box.amber .value { color: var(--amber); }
+
+    .scanner-panel {
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.06), rgba(56, 189, 248, 0.05));
+      border: 1px dashed rgba(0, 229, 160, 0.45);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .scanner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scanner-head h2 {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scanner-head span {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .drop-zone {
+      border: 1px solid var(--border);
+      background: rgba(11, 13, 16, 0.65);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(0, 229, 160, 0.09);
+    }
+    .drop-zone p { color: var(--muted); font-size: 0.9rem; }
+    .scan-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .scan-result {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .scan-result.visible { display: flex; }
+    .scan-meta strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .scan-meta span { font-size: 0.82rem; color: var(--accent); }
+    .publish-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #06140f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #08110e;
+      flex-shrink: 0;
+    }
+    .app-meta h3 { font-size: 1.05rem; margin-bottom: 2px; }
+    .app-meta span { font-size: 0.8rem; color: var(--muted); }
+    .metrics-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+    .badge.size {
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .badge.downloads {
+      color: var(--accent);
+      border-color: rgba(0, 229, 160, 0.28);
+      background: rgba(0, 229, 160, 0.08);
+    }
+    .card p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stats { font-size: 0.8rem; color: var(--amber); font-weight: 600; }
+    .dl-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #06140f;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .dl-btn:hover:not(:disabled) { opacity: 0.9; }
+    .dl-btn:active:not(:disabled) { transform: scale(0.96); }
+    .dl-btn.pending {
+      background: #273242;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(92vw, 390px);
+    }
+    .toast {
+      background: #141c24;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: popIn 0.22s ease;
+    }
+    .toast strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .toast span { font-size: 0.8rem; color: var(--accent); }
+    .toast button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">V1</div>
+        <span>Vijay top1</span>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search apps on Vijay top1..." />
+      </div>
+      <div class="live-badge" title="Total Website Views">
+        <span class="live-dot"></span>
+        <span>Views: <strong id="headerViews">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Discover Clean, Fast Apps on <span>Vijay top1</span></h1>
+        <p>Obsidian &amp; Emerald app hub featuring real-time download counters per app, MB file size badges, total website views, and a File-Size Scanner for uploads.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="label">Total Views</div>
+          <div class="value" id="totalViews">0</div>
+        </div>
+        <div class="stat-box amber">
+          <div class="label">Total Downloads</div>
+          <div class="value" id="totalDownloads">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scanner-panel" aria-label="File-Size Scanner">
+      <div class="scanner-head">
+        <h2>📦 File-Size Scanner</h2>
+        <span>Auto-calculates exact MB</span>
+      </div>
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+        <p id="dropText">Drag &amp; drop any app file (.apk, .aab, .zip, .ipa, .exe) or click to scan its exact MB size automatically.</p>
+        <input id="appFileInput" type="file" hidden />
+        <button type="button" class="scan-btn" id="chooseFileBtn">Choose App File</button>
+      </div>
+      <div class="scan-result" id="scanResult">
+        <div class="scan-meta">
+          <strong id="scanFileName">Ready</strong>
+          <span id="scanDetails">Exact size: 0.00 MB</span>
+        </div>
+        <button type="button" class="publish-btn" id="publishScannedBtn">Add to App Hub</button>
+      </div>
+    </section>
+
+    <div class="pill-row" id="filters">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="Tools">Tools</button>
+      <button class="pill" data-cat="Media">Media</button>
+      <button class="pill" data-cat="Productivity">Productivity</button>
+      <button class="pill" data-cat="Security">Security</button>
+      <button class="pill" data-cat="Uploaded">Uploaded</button>
+    </div>
+
+    <section class="grid" id="appGrid"></section>
+  </main>
+
+  <footer>
+    <span>© 2026 Vijay top1. All rights reserved.</span>
+    <span>Local browser stats &amp; metadata only; connect backend API for shared counts.</span>
+  </footer>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script>
+(() => {
+  "use strict";
+
+  const VIEWS_KEY = "vijay_top1_total_views";
+  const DOWNLOADS_KEY = "vijay_top1_app_downloads";
+  const CUSTOM_APPS_KEY = "vijay_top1_custom_apps";
+
+  const defaultApps = [
+    { id:"quickshare-pro", name:"QuickShare Pro", cat:"Tools", version:"2.4", sizeMB:18.4, baseDownloads:1420, rating:"4.8", color:"#00e5a0", initials:"QS", desc:"High-speed local Wi-Fi file sharing without internet or ads.", downloadUrl:"" },
+    { id:"focusflow-notes", name:"FocusFlow Notes", cat:"Productivity", version:"1.9", sizeMB:12.1, baseDownloads:980, rating:"4.7", color:"#ffb84d", initials:"FF", desc:"Minimalist checklist and daily note organizer with dark mode.", downloadUrl:"" },
+    { id:"cinecut-studio", name:"CineCut Studio", cat:"Media", version:"3.1", sizeMB:44.6, baseDownloads:2310, rating:"4.6", color:"#6ee7b7", initials:"CC", desc:"Lightweight video trimmer, compressor, and audio extractor.", downloadUrl:"" },
+    { id:"pocketvault", name:"PocketVault", cat:"Security", version:"2.0", sizeMB:9.2, baseDownloads:1150, rating:"4.9", color:"#34d399", initials:"PV", desc:"Offline encrypted vault for personal notes and backup codes.", downloadUrl:"" },
+    { id:"beatloop-audio", name:"BeatLoop Audio", cat:"Media", version:"1.5", sizeMB:22.8, baseDownloads:870, rating:"4.5", color:"#facc15", initials:"BL", desc:"Clean offline music player with equalizer and sleep timer.", downloadUrl:"" },
+    { id:"scanlens-ocr", name:"ScanLens OCR", cat:"Tools", version:"2.2", sizeMB:16.5, baseDownloads:1640, rating:"4.7", color:"#38bdf8", initials:"SL", desc:"Fast document scanner with instant text extraction to PDF.", downloadUrl:"" }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  function storageGet(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function readJSON(key, fallback) {
+    try { return JSON.parse(storageGet(key, JSON.stringify(fallback))); }
+    catch { return fallback; }
+  }
+
+  function showToast(title, subtitle) {
+    const host = $("toast-container");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+
+    const content = document.createElement("div");
+    const heading = document.createElement("strong");
+    const message = document.createElement("span");
+    heading.textContent = title;
+    message.textContent = subtitle;
+    content.append(heading, message);
+
+    const close = document.createElement("button");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close notification");
+    close.textContent = "×";
+    close.addEventListener("click", () => toast.remove());
+
+    toast.append(content, close);
+    host.appendChild(toast);
+    window.setTimeout(() => toast.remove(), 4500);
+  }
+
+  function sanitizeApp(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const id = String(raw.id || "").trim();
+    const name = String(raw.name || "").trim();
+    if (!id || !name) return null;
+    const size = Number(raw.sizeMB);
+    const baseDownloads = Number(raw.baseDownloads);
+    return {
+      id,
+      name,
+      cat: String(raw.cat || "Uploaded"),
+      version: String(raw.version || "1.0"),
+      sizeMB: Number.isFinite(size) && size >= 0 ? size : 0,
+      baseDownloads: Number.isFinite(baseDownloads) && baseDownloads >= 0 ? Math.floor(baseDownloads) : 0,
+      rating: String(raw.rating || "5.0"),
+      color: /^#[0-9a-f]{6}$/i.test(raw.color || "") ? raw.color : "#38bdf8",
+      initials: String(raw.initials || "UP").slice(0, 3),
+      desc: String(raw.desc || ""),
+      downloadUrl: typeof raw.downloadUrl === "string" && /^https?:\/\//i.test(raw.downloadUrl.trim())
+        ? raw.downloadUrl.trim() : ""
+    };
+  }
+
+  const savedCustom = readJSON(CUSTOM_APPS_KEY, []);
+  const customApps = Array.isArray(savedCustom)
+    ? savedCustom.map(sanitizeApp).filter(Boolean)
+    : [];
+
+  const seenIds = new Set();
+  const apps = [...customApps, ...defaultApps].filter(app => {
+    if (seenIds.has(app.id)) return false;
+    seenIds.add(app.id);
+    return true;
+  });
+
+  const rawDownloads = readJSON(DOWNLOADS_KEY, {});
+  const downloadCounts = rawDownloads && typeof rawDownloads === "object" && !Array.isArray(rawDownloads)
+    ? rawDownloads : {};
+
+  function syncDownloadsState() {
+    apps.forEach(app => {
+      const current = Number(downloadCounts[app.id]);
+      if (!Number.isFinite(current) || current < 0) {
+        downloadCounts[app.id] = Number(app.baseDownloads) || 0;
+      } else {
+        downloadCounts[app.id] = Math.floor(current);
+      }
+    });
+    if (!storageSet(DOWNLOADS_KEY, JSON.stringify(downloadCounts))) {
+      showToast("Storage Warning", "Could not save download stats in browser storage.");
+    }
+  }
+
+  syncDownloadsState();
+
+  function formatNum(value) {
+    return Number(value || 0).toLocaleString("en-IN");
+  }
+
+  const oldViews = Number.parseInt(storageGet(VIEWS_KEY, "0"), 10);
+  const totalViews = (Number.isFinite(oldViews) ? oldViews : 0) + 1;
+  storageSet(VIEWS_KEY, String(totalViews));
+  $("totalViews").textContent = formatNum(totalViews);
+  $("headerViews").textContent = formatNum(totalViews);
+
+  function updateSummaryStats() {
+    const total = apps.reduce((sum, app) => sum + (Number(downloadCounts[app.id]) || 0), 0);
+    $("totalDownloads").textContent = formatNum(total);
+  }
+
+  let activeCat = "All";
+  let pendingScannedApp = null;
+
+  function handleDownload(app) {
+    if (!app.downloadUrl) {
+      showToast(app.name, "No real download URL set yet — add https:// link before release.");
+      return;
+    }
+
+    downloadCounts[app.id] = (Number(downloadCounts[app.id]) || 0) + 1;
+    syncDownloadsState();
+    updateSummaryStats();
+
+    const badge = document.getElementById("dl-" + app.id);
+    if (badge) badge.textContent = "⬇ " + formatNum(downloadCounts[app.id]);
+
+    window.open(app.downloadUrl, "_blank", "noopener,noreferrer");
+    showToast(app.name, "Download started (" + app.sizeMB.toFixed(2) + " MB)");
+  }
+
+  function renderApps() {
+    const query = $("searchInput").value.trim().toLowerCase();
+    const filtered = apps.filter(app =>
+      (activeCat === "All" || app.cat === activeCat) &&
+      (app.name.toLowerCase().includes(query) || app.desc.toLowerCase().includes(query))
+    );
+
+    const grid = $("appGrid");
+    grid.replaceChildren();
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "card";
+      empty.textContent = "No apps found. Try another search or category.";
+      grid.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(app => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const icon = document.createElement("div");
+      icon.className = "app-icon";
+      icon.style.background = app.color;
+      icon.textContent = app.initials;
+
+      const meta = document.createElement("div");
+      meta.className = "app-meta";
+      const name = document.createElement("h3");
+      name.textContent = app.name;
+      const detail = document.createElement("span");
+      detail.textContent = app.cat + " • v" + app.version;
+      meta.append(name, detail);
+      top.append(icon, meta);
+
+      const metrics = document.createElement("div");
+      metrics.className = "metrics-row";
+      const size = document.createElement("span");
+      size.className = "badge size";
+      size.textContent = "📦 " + app.sizeMB.toFixed(2) + " MB";
+      const downloads = document.createElement("span");
+      downloads.className = "badge downloads";
+      downloads.id = "dl-" + app.id;
+      downloads.textContent = "⬇ " + formatNum(downloadCounts[app.id]);
+      metrics.append(size, downloads);
+
+      const desc = document.createElement("p");
+      desc.textContent = app.desc;
+
+      const foot = document.createElement("div");
+      foot.className = "card-foot";
+      const rating = document.createElement("span");
+      rating.className = "stats";
+      rating.textContent = "★ " + app.rating;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = app.downloadUrl ? "dl-btn" : "dl-btn pending";
+      btn.textContent = app.downloadUrl ? "Download" : "Set URL";
+      btn.addEventListener("click", () => handleDownload(app));
+
+      foot.append(rating, btn);
+      card.append(top, metrics, desc, foot);
+      grid.appendChild(card);
+    });
+  }
+
+  function scanFile(file) {
+    if (!file) return;
+    const sizeMB = file.size / (1024 * 1024);
+    const cleanName = file.name.replace(/\.[^.]+$/, "");
+    const initials = cleanName.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "UP";
+    const id = "uploaded-" + Date.now();
+
+    pendingScannedApp = sanitizeApp({
+      id,
+      name: cleanName || file.name,
+      cat: "Uploaded",
+      version: "1.0",
+      sizeMB: Number(sizeMB.toFixed(2)),
+      baseDownloads: 0,
+      rating: "5.0",
+      color: "#38bdf8",
+      initials,
+      desc: "Scanned package (" + file.name + ") added via File-Size Scanner.",
+      downloadUrl: ""
+    });
+
+    if (!pendingScannedApp) return;
+    $("scanFileName").textContent = file.name;
+    $("scanDetails").textContent = "Exact size: " + sizeMB.toFixed(2) + " MB (" + formatNum(file.size) + " bytes)";
+    $("scanResult").classList.add("visible");
+  }
+
+  $("chooseFileBtn").addEventListener("click", e => {
+    e.stopPropagation();
+    $("appFileInput").click();
+  });
+
+  $("dropZone").addEventListener("click", () => $("appFileInput").click());
+  $("dropZone").addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $("appFileInput").click();
+    }
+  });
+
+  $("appFileInput").addEventListener("change", e => {
+    scanFile(e.target.files?.[0]);
+    e.target.value = "";
+  });
+
+  ["dragenter", "dragover"].forEach(evt => {
+    $("dropZone").addEventListener(evt, e => {
+      e.preventDefault();
+      $("dropZone").classList.add("dragover");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(evt => {
+    $("dropZone").addEventListener(evt, e => {
+      e.preventDefault();
+      $("dropZone").classList.remove("dragover");
+      if (evt === "drop") scanFile(e.dataTransfer?.files?.[0]);
+    });
+  });
+
+  $("publishScannedBtn").addEventListener("click", () => {
+    if (!pendingScannedApp || seenIds.has(pendingScannedApp.id)) return;
+    seenIds.add(pendingScannedApp.id);
+    apps.unshift(pendingScannedApp);
+    customApps.unshift(pendingScannedApp);
+    downloadCounts[pendingScannedApp.id] = 0;
+    if (!storageSet(CUSTOM_APPS_KEY, JSON.stringify(customApps))) {
+      showToast("Storage Warning", "Could not save uploaded app metadata.");
+    }
+    syncDownloadsState();
+    updateSummaryStats();
+    renderApps();
+    $("scanResult").classList.remove("visible");
+    showToast("Added to Hub", pendingScannedApp.name + " (" + pendingScannedApp.sizeMB.toFixed(2) + " MB)");
+    pendingScannedApp = null;
+  });
+
+  $("searchInput").addEventListener("input", renderApps);
+
+  $("filters").addEventListener("click", e => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    activeCat = pill.dataset.cat || "All";
+    document.querySelectorAll("#filters .pill").forEach(p => p.classList.toggle("active", p === pill));
+    renderApps();
+  });
+
+  updateSummaryStats();
+  renderApps();
+})();
+  </script>
+</body>
+</html>

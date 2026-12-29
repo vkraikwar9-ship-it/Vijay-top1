@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: vijay-top1
+    runtime: static
+    buildCommand: echo "Static build ready"
+    staticPublishPath: .
